@@ -33,7 +33,7 @@
 /* The blue is the canvas (html); the ink is for the paper panels, which
    inherit it from body. No text sits in ink on the blue: every heading and
    line on it sets white or yellow (contrast fix, 2026-11-18). */
-html { background: var(--hero-blue); }
+html { background: var(--hero-blue); overflow-x: clip; }
 html, body {
   margin: 0;
   padding: 0;
@@ -41,8 +41,10 @@ html, body {
   font-family: 'Fredoka', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   scroll-behavior: smooth;
-  overflow-x: hidden; /* defensive: never allow a stray inner overflow to scroll the whole page */
 }
+/* overflow-x on body made body the scroll container, so the sticky header
+   never stuck. Clip on html keeps stray overflow from scrolling the page
+   and leaves the header able to stick. */
 
 img { max-width: 100%; display: block; }
 a   { color: inherit; }
@@ -136,7 +138,8 @@ body::before {
   font-size: 14px; letter-spacing: 2px;
 }
 
-.nav-links { display: flex; gap: 22px; }
+.nav-links { display: flex; gap: 16px; flex-wrap: nowrap; }
+.nav-links a { white-space: nowrap; }
 .nav-links a {
   font-family: 'Bangers', cursive;
   letter-spacing: 1px; font-size: 18px;
@@ -158,6 +161,7 @@ body::before {
   text-decoration: none;
   box-shadow: 4px 4px 0 var(--ink);
   transition: transform .1s, box-shadow .1s;
+  white-space: nowrap;
 }
 
 /* Social links — comic-style square buttons */
@@ -197,6 +201,9 @@ body::before {
 }
 .nav-cta:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--ink); }
 
+@media (max-width: 1180px) {
+  .nav .social-row { display: none; }
+}
 @media (max-width: 900px) {
   .nav-links { display: none; }
 }
@@ -1391,11 +1398,19 @@ body::before {
   .burst.big    { width: 150px; height: 150px; font-size: 26px; top: -20px; right: -20px; }
 }
 
+@media (max-width: 360px) {
+  /* 320px phones: the wordmark plus the full number overflowed. Keep the
+     emblem and the tap-to-call; the sticky bar still says CALL / TEXT. */
+  .logo-text { display: none; }
+  .nav { padding: 10px; gap: 8px; }
+  .nav-cta { font-size: 13px; padding: 8px; }
+}
+
 @media (max-width: 540px) {
   .hero { padding: 22px 14px 36px; }
   .section { padding: 44px 14px; }
   .nav { padding: 12px 14px; }
-  .nav-cta { font-size: 14px; padding: 8px 12px; }
+  .nav-cta { font-size: 14px; padding: 8px 10px; }
   .cta-row { flex-direction: column; }
   .cta-row .btn { width: 100%; text-align: center; }
 
@@ -1646,3 +1661,99 @@ html.intro-active body { overflow: hidden; }
 }
 .areas-lead { color: #fff; font-size: 18px; font-weight: 600; line-height: 1.5; text-align: center; max-width: 760px; margin: 0 auto; text-shadow: 0 2px 0 rgba(17,17,17,.45); }
 .areas-more { text-align: center; margin: 28px 0 0; }
+
+/* ======================================================================
+   Trust, sticky call bar, Turnstile slot (2026-12-22)
+====================================================================== */
+.trust-pills {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.trust-pills li {
+  background: #fff;
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.hero-review {
+  margin: 8px 0 0;
+  background: #fff;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  padding: 12px 14px 10px;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+.hero-review p { margin: 0 0 6px; font-size: 15px; line-height: 1.45; font-weight: 500; }
+.hero-review figcaption {
+  font-family: 'Bangers', cursive;
+  font-size: 16px;
+  letter-spacing: 1px;
+  color: var(--hero-red);
+}
+
+.form-trust {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 18px;
+}
+.form-trust-lead { margin: 0 0 12px; font-size: 16px; font-weight: 600; line-height: 1.45; }
+.form-trust-lead a { color: var(--hero-red-deep); font-weight: 700; }
+.form-trust blockquote {
+  margin: 0;
+  background: #fff;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  padding: 12px 14px;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+.form-trust blockquote p { margin: 0 0 6px; font-size: 15px; line-height: 1.45; }
+.form-trust cite {
+  font-family: 'Bangers', cursive;
+  font-style: normal;
+  letter-spacing: 1px;
+  color: var(--hero-red);
+}
+.form-hint {
+  grid-column: 1 / -1;
+  margin: -6px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+#turnstile-slot { min-height: 0; }
+#turnstile-slot:not([hidden]) { min-height: 70px; }
+.form-status {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-weight: 700;
+  color: var(--hero-red-deep);
+}
+
+.mobile-cta { display: none; }
+@media (max-width: 900px) {
+  .mobile-cta {
+    display: flex;
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 60;
+    gap: 10px;
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+    background: var(--paper);
+    border-top: 4px solid var(--ink);
+    box-shadow: 0 -4px 0 #111;
+  }
+  .mobile-cta .btn {
+    flex: 1;
+    min-height: 48px;
+    font-size: 18px;
+    padding: 10px 12px;
+  }
+  body { padding-bottom: 88px; }
+  .thanks-body { padding-bottom: 0; }
+}
