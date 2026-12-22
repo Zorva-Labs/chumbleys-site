@@ -41,6 +41,7 @@ const about = fs.readFileSync(path.join(ROOT, 'about.html'), 'utf8');
 const between = (s, a, b) => { const i = s.indexOf(a); const j = s.indexOf(b, i); if (i < 0 || j < 0) throw new Error(`pages.mjs: about.html has no ${a} … ${b}`); return s.slice(i, j + b.length); };
 const HEAD_ASSETS = between(about, '<!-- The four faces', '</script>');
 const HEADER = between(about, '<header class="nav">', '</header>').replace(/ aria-current="page"/g, '');
+const MOBILE_CTA = between(about, '<nav class="mobile-cta"', '</nav>');
 const FOOTER = between(about, '<!-- =================== FOOTER', '</footer>');
 const TAIL = about.slice(about.indexOf('</footer>') + '</footer>'.length, about.indexOf('</body>'));
 
@@ -56,6 +57,8 @@ function shell({ url, title, description, graph, main, ogAlt }) {
   <meta name="author" content="${esc(SITE.name)}" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="theme-color" content="#ffd400" />
+  <meta name="geo.region" content="US-TN" />
+  <meta name="geo.placename" content="Gallatin, Tennessee" />
   <link rel="canonical" href="${url}" />
 
   <meta property="og:type" content="website" />
@@ -82,6 +85,7 @@ ${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }, null, 1)
 <body>
 
 ${HEADER}
+${MOBILE_CTA}
 
 <main id="top">
 ${main}
@@ -98,6 +102,18 @@ const crumbs = (trail) => `<nav class="crumbs" aria-label="Breadcrumb"><ol>${tra
 const breadcrumbNode = (url, trail) => ({
   '@type': 'BreadcrumbList', '@id': `${url}#breadcrumb`,
   itemListElement: trail.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: `${O}${c.href}` })),
+});
+/* Compact LocalBusiness so Service.provider resolves on every generated page.
+   Full graph, reviews and offers stay on the home page. No AggregateRating:
+   the Business Profile count is still [NEED] in src/facts.md. */
+const businessRef = () => ({
+  '@type': ['LocalBusiness', 'AutomotiveBusiness', 'AutoRepair'],
+  '@id': `${O}/#business`,
+  name: "Chumbley's Auto Detailing",
+  url: `${O}/`,
+  telephone: '+1-615-670-3379',
+  email: SITE.email,
+  areaServed: { '@type': 'City', name: 'Gallatin', containedInPlace: { '@type': 'AdministrativeArea', name: 'Sumner County, TN' } },
 });
 const webPage = (url, title, description, type = 'WebPage') => ({
   '@type': type, '@id': `${url}#webpage`, url, name: title, description,
@@ -223,6 +239,7 @@ export function buildPages(OUT) {
     const trail = [{ name: SITE.crumbRoot, href: '/' }, { name: s.name, href: `/${s.slug}/` }];
     const named = AREAS.filter((a) => a.named);
     const graph = [
+      businessRef(),
       webPage(url, c.title, c.blurb),
       { '@type': 'Service', '@id': `${url}#service`, name: s.name, serviceType: s.name, url, provider: { '@id': `${O}/#business` }, areaServed: named.map(placeNode), description: c.blurb },
       breadcrumbNode(url, trail),
@@ -245,6 +262,7 @@ export function buildPages(OUT) {
     const title = areaTitle(a);
     const trail = [{ name: SITE.crumbRoot, href: '/' }, { name: 'Service Areas', href: '/service-areas/' }, { name: placeName(a), href: `/${slug}/` }];
     const graph = [
+      businessRef(),
       webPage(url, title, c.blurb),
       { '@type': 'Service', '@id': `${url}#service`, name: `Mobile car detailing in ${placeName(a)}`, serviceType: 'Mobile car detailing', url, provider: { '@id': `${O}/#business` }, areaServed: placeNode(a), description: c.blurb },
       breadcrumbNode(url, trail),
@@ -270,6 +288,7 @@ export function buildPages(OUT) {
         <ul>${as.map((a) => `<li><a href="/${slugOf(a)}/">${esc(a.city === 'Hartsville/Trousdale County' ? 'Hartsville/Trousdale County' : a.city)}</a> <span>${a.miles === 0 ? 'home' : `${Math.round(a.miles)} mi`}</span>${a.named ? ' <strong class="on-list">on the list</strong>' : ''}</li>`).join('')}</ul>
       </div>`).join('\n      ');
     const graph = [
+      businessRef(),
       webPage(url, HUB.title, HUB.blurb, 'CollectionPage'),
       { '@type': 'Service', '@id': `${url}#service`, name: 'Mobile car detailing', serviceType: 'Mobile car detailing', url, provider: { '@id': `${O}/#business` }, areaServed: AREAS.map(placeNode) },
       breadcrumbNode(url, trail),

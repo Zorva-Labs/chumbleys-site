@@ -2,6 +2,15 @@
 
 Newest first. One entry per session that changed this repo: what changed, why, what the client asked for, what is still owed. Infrastructure changes also go in `site.json` and `CLAUDE.md`. Entries dated before 2026-09-17 are reconstructed from git history; the reasoning behind them is in `CLAUDE.md` and in `~/fleet/docs/archive`.
 
+## 2026-12-22 — leads, click-to-call, trust, schema
+
+- **Asked:** audit follow-up for leads, SEO, AEO/GEO and CRO. Phone, reviews and keys stay sourced from the repo; nothing invented.
+- **Click-to-call:** the header keeps the red `tel:+16156703379` button with the full `(615) 670-3379`. At 900px and below a sticky bar holds Call / Text and Get a Quote. The header now actually sticks: `overflow-x` moved off `body` so `position: sticky` can work. `(615) 670-3379` is the number already on the site and in `src/facts.md`.
+- **Form:** seven fields became name, phone or email, service, and an optional note. Vehicle and date sit in the note. CTA is GET MY FREE QUOTE. The honeypot stays. Turnstile loads only when `/api/turnstile` returns a site key from `TURNSTILE_SITE_KEY`; Siteverify uses `TURNSTILE_SECRET`. No key is in the repo.
+- **Trust:** hero and form quote Megan S. and Mike L. and repeat verified facts only (mobile, water and power on the truck, free quotes, Mon–Sat 8a–7p). The unsourced 500+ / 5★ / 100% stats stay off the home page.
+- **Schema / llms.txt:** LocalBusiness + AutomotiveBusiness + AutoRepair, contactPoint, Service nodes, FAQPage still written from the visible FAQ. AggregateRating of 3 quoted reviews is gone (`src/facts.md`: the Business Profile count is still `[NEED]`). `llms.txt` adds FAQ, quoted reviews, service URLs and the phone number.
+- **Owed:** bind Turnstile keys on the Pages project when a widget exists, then deploy. Maddox still owes the Business Profile rating and count.
+
 ## 2026-12-22 — easier package selection
 
 - Linked the existing package comparison from the home hero. Booking an existing Sidekick, Hero or Legend package now prefills the matching current quote option; quote submission, contact fields and package prices are unchanged.
