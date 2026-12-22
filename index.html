@@ -438,7 +438,7 @@
         <span class="title-line line-3">DETAILING!</span>
       </h1>
 
-      <p class="strapline">Mobile car detailing in Gallatin and Hendersonville, TN. Call or text <a href="tel:+16156703379">(615) 670-3379</a>.</p>
+      <p class="strapline">Mobile car detailing in Gallatin and Hendersonville, TN. Call or text <a href="tel:+16156703379">(615) 670-3379</a>. <a href="#pricing">Compare detailing packages</a>.</p>
 
       <p class="kicker">
         Issue #1 · Gallatin &amp; Hendersonville, TN — A blinding,
@@ -684,7 +684,7 @@
         <li>✓ Interior vacuum</li>
         <li>✓ Tire shine</li>
       </ul>
-      <a class="btn btn-red sm" href="#quote">BOOK IT</a>
+      <a class="btn btn-red sm" href="#quote" data-package="The Sidekick — $109+">BOOK IT</a>
     </div>
 
     <div class="panel price-card featured">
@@ -699,7 +699,7 @@
         <li>✓ Leather conditioning</li>
         <li>✓ Engine bay wipe</li>
       </ul>
-      <a class="btn btn-red sm" href="#quote">BOOK IT</a>
+      <a class="btn btn-red sm" href="#quote" data-package="The Hero — $189+">BOOK IT</a>
     </div>
 
     <div class="panel price-card">
@@ -713,7 +713,7 @@
         <li>✓ Pet hair removal</li>
         <li>✓ Odor neutralization</li>
       </ul>
-      <a class="btn btn-red sm" href="#quote">BOOK IT</a>
+      <a class="btn btn-red sm" href="#quote" data-package="The Legend — $449+">BOOK IT</a>
     </div>
   </div>
 
@@ -919,6 +919,14 @@
     (function () {
       var form = document.getElementById("quote-form");
       if (!form) return;
+
+      document.querySelectorAll("a[data-package]").forEach(function (link) {
+        link.addEventListener("click", function () {
+          var service = form.elements.service;
+          var requested = link.getAttribute("data-package");
+          if (service && Array.from(service.options).some(function (option) { return option.value === requested && !option.disabled; })) service.value = requested;
+        });
+      });
 
       form.addEventListener("submit", function (e) {
         // Honey-pot — bot filled the hidden field, silently succeed without sending.

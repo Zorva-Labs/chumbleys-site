@@ -2,6 +2,10 @@
 
 Newest first. One entry per session that changed this repo: what changed, why, what the client asked for, what is still owed. Infrastructure changes also go in `site.json` and `CLAUDE.md`. Entries dated before 2026-09-17 are reconstructed from git history; the reasoning behind them is in `CLAUDE.md` and in `~/fleet/docs/archive`.
 
+## 2026-12-22 — easier package selection
+
+- Linked the existing package comparison from the home hero. Booking an existing Sidekick, Hero or Legend package now prefills the matching current quote option; quote submission, contact fields and package prices are unchanged.
+
 ## 2026-11-18 — A page per service and a page per place within 30 miles of Gallatin
 
 - **Asked:** the estate rule from Michael, 2026-11-07, that every site with a service area gets a page per city within 30 miles and a page per service (`~/fleet/docs/seo-standards.md` §19). The site already says "we come to you", so the business is mobile and the rule applies.
