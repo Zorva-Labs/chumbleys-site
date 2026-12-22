@@ -5,6 +5,9 @@ pages_build_output_dir = "dist"
 [vars]
 GEO_ALLOW = "US,CA,GB"
 CF_ZONE_ID = ""
+# Hostnames Siteverify accepts. The public site key is the Pages var
+# TURNSTILE_SITE_KEY; the secret is TURNSTILE_SECRET. Neither is stored here.
+TURNSTILE_HOSTNAMES = "chumbleysdetailing.com,www.chumbleysdetailing.com,chumbleys.pages.dev"
 
 [[d1_databases]]
 binding = "DB"

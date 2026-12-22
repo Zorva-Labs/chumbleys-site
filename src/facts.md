@@ -10,7 +10,7 @@ The source of every page on this site. Written on 2026-09-27 in `site-kit intake
 - License and insurance *: [NEED: business license, insurance — or none to show]
 - Address or service-area business *: mobile, a service-area business: "we come to you", with water and power on the truck (site: services, FAQ). Gallatin and Hendersonville, TN
 - Phone, email, hours *: (615) 670-3379 (call or text) · chumbleysdetailing@gmail.com · Mon–Sat 8a–7p, by appointment (site: hero, footer, CTA band)
-- Google Business Profile *: maps.app.goo.gl/qfD3mXEj3eFkXsws9 (site: sameAs, header) — [NEED: the review count and rating today; the schema's aggregateRating (5 from 3) counts the three reviews the page quotes, which the estate rules don't allow]
+- Google Business Profile *: maps.app.goo.gl/qfD3mXEj3eFkXsws9 (site: sameAs, header) — [NEED: the review count and rating today]. The home page schema no longer carries an aggregateRating: the old 5-from-3 counted the three reviews the page quotes, which the estate rules don't allow.
 - Profiles and directories the business controls: facebook.com/ChumbleysDetailing, instagram.com/chumbleysdetailing, tiktok.com/@chumbleysdetailing (site)
 
 ## The work

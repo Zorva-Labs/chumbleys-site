@@ -42,7 +42,7 @@
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/bowlby-one.woff2" crossorigin />
   <link rel="preload" as="font" type="font/woff2" href="assets/fonts/bangers.woff2" crossorigin />
 
-  <link rel="stylesheet" href="styles.css?v=20261118a" />
+  <link rel="stylesheet" href="styles.css?v=20261222a" />
 
   <!-- LCP hero image preload: the same srcset and sizes as the hero's AVIF
        <source>, so the browser fetches the one file it paints. -->
@@ -83,7 +83,7 @@
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": ["LocalBusiness", "AutomotiveBusiness"],
+        "@type": ["LocalBusiness", "AutomotiveBusiness", "AutoRepair"],
         "@id": "https://chumbleysdetailing.com/#business",
         "name": "Chumbley's Auto Detailing",
         "alternateName": "Chumbleys Detailing",
@@ -99,6 +99,20 @@
         "logo": "https://chumbleysdetailing.com/assets/logo-emblem.png",
         "priceRange": "$$",
         "currenciesAccepted": "USD",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": "+1-615-670-3379",
+          "contactType": "customer service",
+          "email": "chumbleysdetailing@gmail.com",
+          "areaServed": "US-TN",
+          "availableLanguage": "English",
+          "hoursAvailable": {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+            "opens": "08:00",
+            "closes": "19:00"
+          }
+        },
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "Gallatin",
@@ -148,13 +162,6 @@
             { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Hero Detail Package", "description": "Hand wash, hand wax, full interior shampoo, leather conditioning, engine bay wipe." }, "price": "189", "priceCurrency": "USD" },
             { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Legend Detail Package", "description": "Everything in Hero plus headlight restoration, engine bay deep clean, pet hair removal, odor neutralization." }, "price": "449", "priceCurrency": "USD" }
           ]
-        },
-        "aggregateRating": {
-          "@type": "AggregateRating",
-          "ratingValue": "5",
-          "reviewCount": "3",
-          "bestRating": "5",
-          "worstRating": "5"
         },
         "review": [
           {
@@ -213,11 +220,58 @@
         "isPartOf": { "@id": "https://chumbleysdetailing.com/#website" },
         "about": { "@id": "https://chumbleysdetailing.com/#business" },
         "inLanguage": "en-US",
-        "dateModified": "2026-09-27",
+        "dateModified": "2026-12-22",
         "speakable": {
           "@type": "SpeakableSpecification",
           "cssSelector": ["h1", ".kicker", ".meta-row"]
         }
+      },
+      {
+        "@type": "Service",
+        "@id": "https://chumbleysdetailing.com/#mobile-detailing",
+        "name": "Mobile Auto Detailing",
+        "serviceType": "Mobile car detailing",
+        "url": "https://chumbleysdetailing.com/mobile-detailing/",
+        "provider": { "@id": "https://chumbleysdetailing.com/#business" },
+        "areaServed": { "@type": "City", "name": "Gallatin", "containedInPlace": { "@type": "AdministrativeArea", "name": "Sumner County, TN" } },
+        "description": "On-site detailing at your home, office, or jobsite. Water and power come on the truck."
+      },
+      {
+        "@type": "Service",
+        "@id": "https://chumbleysdetailing.com/#interior-detailing",
+        "name": "Full Interior Detail",
+        "serviceType": "Interior detailing",
+        "url": "https://chumbleysdetailing.com/interior-detailing/",
+        "provider": { "@id": "https://chumbleysdetailing.com/#business" },
+        "description": "Vacuum, steam, shampoo, leather conditioning, deep crevice work."
+      },
+      {
+        "@type": "Service",
+        "@id": "https://chumbleysdetailing.com/#exterior-detailing",
+        "name": "Exterior Wash & Wax",
+        "serviceType": "Exterior wash and wax",
+        "url": "https://chumbleysdetailing.com/exterior-detailing/",
+        "provider": { "@id": "https://chumbleysdetailing.com/#business" },
+        "description": "Hand wash, foam soak, hand-applied carnauba wax."
+      },
+      {
+        "@type": "Service",
+        "@id": "https://chumbleysdetailing.com/#headlight-restoration",
+        "name": "Headlight Restoration",
+        "serviceType": "Headlight restoration",
+        "url": "https://chumbleysdetailing.com/headlight-restoration/",
+        "provider": { "@id": "https://chumbleysdetailing.com/#business" },
+        "description": "Cloudy, yellow, hazy headlights restored to crystal-clear."
+      },
+      {
+        "@type": "Service",
+        "@id": "https://chumbleysdetailing.com/#biweekly-detailing-plan",
+        "name": "The Patrol — Bi-Weekly Maintenance Plan",
+        "serviceType": "Bi-weekly detailing plan",
+        "url": "https://chumbleysdetailing.com/biweekly-detailing-plan/",
+        "provider": { "@id": "https://chumbleysdetailing.com/#business" },
+        "description": "Recurring detail every two weeks. Two visits per month. Cancel anytime.",
+        "offers": { "@type": "Offer", "price": "159", "priceCurrency": "USD" }
       }
     ]
   }
@@ -388,8 +442,12 @@
       </svg>
     </a>
   </div>
-  <a class="nav-cta" href="tel:+16156703379"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="#111" stroke-width="2" stroke-linejoin="round" d="M5 3h4l2 5-3 2c1 3 4 6 7 7l2-3 5 2v4c0 1-1 2-2 2C9 22 2 15 2 6c0-1 1-2 2-2z"/></svg> (615) 670-3379</a>
+  <a class="nav-cta" href="tel:+16156703379" aria-label="Call or text (615) 670-3379"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="#111" stroke-width="2" stroke-linejoin="round" d="M5 3h4l2 5-3 2c1 3 4 6 7 7l2-3 5 2v4c0 1-1 2-2 2C9 22 2 15 2 6c0-1 1-2 2-2z"/></svg> (615) 670-3379</a>
 </header>
+<nav class="mobile-cta" aria-label="Call or get a quote">
+  <a class="btn btn-red" href="tel:+16156703379">CALL / TEXT</a>
+  <a class="btn btn-yellow" href="#quote">GET A QUOTE</a>
+</nav>
 
 <main id="top">
 
@@ -455,6 +513,19 @@
         <div class="meta-row"><svg class="ico sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="1.5" fill="#fff" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/><path d="M3 6l9 7 9-7" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><a href="mailto:chumbleysdetailing@gmail.com">chumbleysdetailing@gmail.com</a></div>
         <div class="meta-row"><svg class="ico sm" viewBox="0 0 24 24" aria-hidden="true"><path fill="#e3140f" stroke="#111" stroke-width="2" stroke-linejoin="round" d="M12 2c-4 0-7 3-7 7 0 5 7 13 7 13s7-8 7-13c0-4-3-7-7-7z"/><circle cx="12" cy="9" r="2.5" fill="#fff" stroke="#111" stroke-width="1.5"/></svg><span>Serving Gallatin &amp; Hendersonville</span></div>
       </div>
+
+      <ul class="trust-pills" aria-label="How the service works">
+        <li>We come to you</li>
+        <li>Water and power on the truck</li>
+        <li>Free quotes</li>
+        <li>Mon–Sat · 8a–7p</li>
+      </ul>
+      <figure class="hero-review">
+        <blockquote>
+          <p>"Maddox left my car in superb condition, and was very personable. He paid attention to detail, and had my car feeling brand new!"</p>
+        </blockquote>
+        <figcaption>— Megan S.</figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -853,6 +924,14 @@
         enctype="text/plain">
     <div class="halftone-bg"></div>
 
+    <div class="form-trust">
+      <p class="form-trust-lead">Free quotes. Call or text <a href="tel:+16156703379">(615) 670-3379</a>. Maddox comes to the car in Gallatin and Hendersonville, with water and power on the truck.</p>
+      <blockquote>
+        <p>"Left my car in amazing condition and super clean. If you need anything cleaned this guy can get it done and is reasonably priced."</p>
+        <cite>— Mike L.</cite>
+      </blockquote>
+    </div>
+
     <!-- spam honey-pot — bots fill this, humans never see it. display:none, not
          off-screen: browsers autofill a field they can focus (Chrome did on
          another of our sites, 2026-10-01, and a real request was lost) -->
@@ -862,28 +941,19 @@
     <div class="form-grid">
       <label class="form-field">
         <span>Your name <em>*</em></span>
-        <input type="text" name="name" required placeholder="Maddox McSparkle" />
+        <input type="text" name="name" required autocomplete="name" placeholder="Your name" />
       </label>
 
       <label class="form-field">
         <span>Phone</span>
-        <input type="tel" name="phone" placeholder="(615) 555-0000" />
+        <input type="tel" name="phone" autocomplete="tel" placeholder="(615) 670-3379" />
       </label>
 
       <label class="form-field form-field-wide">
-        <span>Email <em>*</em></span>
-        <input type="email" name="email" required placeholder="you@example.com" />
+        <span>Email</span>
+        <input type="email" name="email" autocomplete="email" placeholder="you@example.com" />
       </label>
-
-      <label class="form-field">
-        <span>Vehicle (year / make / model)</span>
-        <input type="text" name="vehicle" placeholder="2017 Nissan 350Z" />
-      </label>
-
-      <label class="form-field">
-        <span>Preferred date</span>
-        <input type="date" name="preferred_date" id="preferred_date" />
-      </label>
+      <p class="form-hint">Phone or email — one is enough for the quote.</p>
 
       <label class="form-field form-field-wide">
         <span>Service interested in <em>*</em></span>
@@ -903,115 +973,20 @@
       </label>
 
       <label class="form-field form-field-wide">
-        <span>Tell us about your ride</span>
-        <textarea name="message" rows="4"
-                  placeholder="Anything we should know? Pet hair, mud, ceramic interest, location for mobile service…"></textarea>
+        <span>Vehicle and notes</span>
+        <textarea name="message" rows="3"
+                  placeholder="Year, make, model, and anything we should know — pet hair, mud, where the car is parked…"></textarea>
       </label>
 
+      <div class="form-field form-field-wide" id="turnstile-slot" hidden></div>
+      <p class="form-status" id="form-status" hidden role="status"></p>
+
       <div class="form-actions">
-        <button type="submit" class="btn btn-yellow">SEND IT! ★</button>
-        <p class="form-note">We'll text or email you back same-day. No spam — pinky promise.</p>
+        <button type="submit" class="btn btn-yellow">GET MY FREE QUOTE ★</button>
+        <p class="form-note">We'll text or email you back same-day. Prefer to talk? Call or text <a href="tel:+16156703379">(615) 670-3379</a>.</p>
       </div>
     </div>
   </form>
-
-  <script>
-    (function () {
-      var form = document.getElementById("quote-form");
-      if (!form) return;
-
-      document.querySelectorAll("a[data-package]").forEach(function (link) {
-        link.addEventListener("click", function () {
-          var service = form.elements.service;
-          var requested = link.getAttribute("data-package");
-          if (service && Array.from(service.options).some(function (option) { return option.value === requested && !option.disabled; })) service.value = requested;
-        });
-      });
-
-      form.addEventListener("submit", function (e) {
-        // Honey-pot — bot filled the hidden field, silently succeed without sending.
-        // A value that copies the visitor's own name, email or phone is the
-        // browser's autofill, not a bot, so it goes through.
-        var gotcha = form.querySelector('input[name="_gotcha"]');
-        var hp = gotcha && gotcha.value ? gotcha.value.trim().toLowerCase() : "";
-        var own = ["name", "email", "phone"].map(function (k) {
-          var el = form.elements[k];
-          return el && el.value ? el.value.trim().toLowerCase() : "";
-        }).filter(function (x) { return x.length >= 2; });
-        if (hp && !own.some(function (x) { return x.indexOf(hp) !== -1 || hp.indexOf(x) !== -1; })) {
-          e.preventDefault();
-          window.location.href = "/thanks/";
-          return;
-        }
-
-        // Stop the default form post (which would be a bare mailto without
-        // proper subject/body) and build a clean mailto: ourselves.
-        e.preventDefault();
-
-        function v(name) {
-          var el = form.elements[name];
-          return el && el.value ? el.value.trim() : "";
-        }
-
-        var name           = v("name");
-        var phone          = v("phone");
-        var email          = v("email");
-        var vehicle        = v("vehicle");
-        var preferred_date = v("preferred_date");
-        var service        = v("service");
-        var message        = v("message");
-
-        if (!name || !email) {
-          form.reportValidity && form.reportValidity();
-          return;
-        }
-
-        var lines = [];
-        lines.push("Name: "           + name);
-        if (phone)          lines.push("Phone: "          + phone);
-        lines.push("Email: "          + email);
-        if (vehicle)        lines.push("Vehicle: "        + vehicle);
-        if (preferred_date) lines.push("Preferred date: " + preferred_date);
-        if (service)        lines.push("Service: "        + service);
-        if (message) {
-          lines.push("");
-          lines.push("Message:");
-          lines.push(message);
-        }
-        lines.push("");
-        lines.push("— Submitted via chumbleysdetailing.com");
-        // where the visit came from (assets/js/lead-source.js, from /api/visit)
-        var src = window.leadSource ? window.leadSource.text({ brief: true }) : "";
-        if (src) { lines.push(""); lines.push(src); }
-
-        var subject = "Quote request from " + name + (window.leadSource ? window.leadSource.tag() : "");
-        var body    = lines.join("\r\n");
-        var href    = "mailto:chumbleysdetailing@gmail.com"
-                    + "?subject=" + encodeURIComponent(subject)
-                    + "&body="    + encodeURIComponent(body);
-
-        // Fire GA4 events client-side before navigating away
-        if (typeof window.gtag === "function") {
-          window.gtag("event", "generate_lead", {
-            currency: "USD",
-            value: 1,
-            form_id: "quote",
-            service: service
-          });
-          window.gtag("event", "form_submit", { form_id: "quote" });
-        }
-
-        // Open the user's email client (browser stays on the current page)
-        window.location.href = href;
-
-        // After the email client has had a moment to launch, send the
-        // visitor to the thanks page so they get visual confirmation.
-        setTimeout(function () {
-          window.location.href = "/thanks/";
-        }, 600);
-      });
-    })();
-  </script>
 </section>
 
 <!-- =================== CTA / CONTACT =================== -->
@@ -1106,17 +1081,10 @@
 
 <script>
   document.getElementById('yr').textContent = new Date().getFullYear();
-  // Block past dates on the preferred-date picker
-  (function(){
-    var d = document.getElementById('preferred_date');
-    if (!d) return;
-    var t = new Date(); t.setHours(0,0,0,0);
-    var iso = t.toISOString().slice(0,10);
-    d.setAttribute('min', iso);
-  })();
 </script>
 
 <script src="/assets/js/traffic-beacons.js" defer></script>
 <script src="/assets/js/lead-source.js" defer></script>
+<script src="/assets/js/quote-form.js" defer></script>
 </body>
 </html>
