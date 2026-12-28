@@ -2,6 +2,13 @@
 
 Newest first. One entry per session that changed this repo: what changed, why, what the client asked for, what is still owed. Infrastructure changes also go in `site.json` and `CLAUDE.md`. Entries dated before 2026-09-17 are reconstructed from git history; the reasoning behind them is in `CLAUDE.md` and in `~/fleet/docs/archive`.
 
+## 2026-12-28 — phone taps in Google Analytics
+- **Asked (Michael):** "patch the live sites and deploy them", the live half of rulebook 59–60.
+- **The phone tap:** the site now sends Google Analytics `phone_click` (the number and the page) on every tap of a phone link. It is a new event; nothing that was counted before changed.
+- **The privacy page** says the tap is counted. The quote form opens the visitor’s own email, so there is no saved lead to put a click id on, and the visit cookie is unchanged.
+- **Checked:** the repo's check passes, and after the deploy the live site was read back for each piece.
+- **Owed:** nothing.
+
 ## 2026-12-22 — easier package selection
 
 - Linked the existing package comparison from the home hero. Booking an existing Sidekick, Hero or Legend package now prefills the matching current quote option; quote submission, contact fields and package prices are unchanged.
