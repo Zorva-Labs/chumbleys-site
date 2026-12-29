@@ -2,13 +2,13 @@
   "host": "chumbleysdetailing.com",
   "endpoint": "https://www.bing.com/indexnow",
   "version": 2,
-  "submitted": "2026-12-28T21:36:21.247Z",
+  "submitted": "2026-12-29T22:17:00.541Z",
   "google": {
     "property": "sc-domain:chumbleysdetailing.com",
     "sitemaps": [
       "https://chumbleysdetailing.com/sitemap.xml"
     ],
-    "submitted": "2026-12-28T21:36:21.721Z"
+    "submitted": "2026-12-29T22:17:01.487Z"
   },
   "bing": {
     "site": "https://chumbleysdetailing.com/",
@@ -19,8 +19,8 @@
   },
   "urls": {
     "https://chumbleysdetailing.com/": {
-      "hash": "f34a44514fca15bc",
-      "changed": "2026-12-28"
+      "hash": "93269ca633919465",
+      "changed": "2026-12-29"
     },
     "https://chumbleysdetailing.com/about": {
       "hash": "302f353b434f5dae",
