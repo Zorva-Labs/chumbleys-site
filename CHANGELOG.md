@@ -2,6 +2,11 @@
 
 Newest first. One entry per session that changed this repo: what changed, why, what the client asked for, what is still owed. Infrastructure changes also go in `site.json` and `CLAUDE.md`. Entries dated before 2026-09-17 are reconstructed from git history; the reasoning behind them is in `CLAUDE.md` and in `~/fleet/docs/archive`.
 
+## 2026-12-29 — No rating in the schema until the Business Profile's is recorded
+- **Asked (Michael):** "Fix all four", one of them the 5-star rating from 3 reviews in the page code. It had been left in place on his earlier word.
+- **Now:** `index.html` carries no `aggregateRating`: its count was the three reviews the page quotes, not the Google Business Profile's (rulebook 10). The three quoted reviews stay on the page and in the schema.
+- **Owed:** the profile's real rating and review count (`src/facts.md`); with them the rating can go back.
+
 ## 2026-12-29 — A quote request counts once
 - **Asked (Michael):** "Fix the over counting on all sites."
 - **Was:** the quote form sent `generate_lead` to Google Analytics, and /thanks/ sent it again on every load, so each quote was at least two leads and a reload another.
