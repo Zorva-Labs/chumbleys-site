@@ -7,6 +7,7 @@ Newest first. One entry per session that changed this repo: what changed, why, w
 - **Was:** the quote form sent `generate_lead` to Google Analytics, and /thanks/ sent it again on every load, so each quote was at least two leads and a reload another.
 - **Now:** the form counts it, once, and /thanks/ sends nothing. `/traffic` counts the arrival on /thanks/ only when the form left its one-read note, so a reload, a typed address or a trapped bot isn't a sent form.
 - **Expect** leads in Google Analytics to fall by half or more.
+- The changed script carries `?v=20261229`: `/assets/js/` is cached for a year, so a returning browser would have kept the old copy. Bump it with the next edit.
 - **Owed:** nothing.
 
 ## 2026-12-28 — phone taps in Google Analytics
