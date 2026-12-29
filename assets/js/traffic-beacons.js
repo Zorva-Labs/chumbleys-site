@@ -128,6 +128,8 @@
     });
   });
 
-  if (/^\/(thank-you|thanks)(\/|\.html|$)/.test(location.pathname)) report('form_complete');
+  /* The thanks page says whether a form was really sent (window.leadArrived):
+     this site has no `leads` table for the server to check the view against. */
+  if (/^\/(thank-you|thanks)(\/|\.html|$)/.test(location.pathname) && window.leadArrived !== false) report('form_complete');
 })();
 })();

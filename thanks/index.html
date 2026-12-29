@@ -30,19 +30,14 @@
       transport_type: 'beacon'
     });
 
-    // Lead-conversion event — currency + value are required for GA4 to
-    // populate revenue metrics. No page_location override (let gtag use
-    // the real URL — overriding to a different host can trigger GA4
-    // filtering).
-    gtag('event', 'generate_lead', {
-      currency: 'USD',
-      value: 1
-    });
-
-    // Secondary form_submit event (in case Enhanced Measurement is off)
-    gtag('event', 'form_submit', {
-      form_id: 'quote'
-    });
+    // No lead event here: index.html counts the quote as it is sent. The note
+    // it leaves, read once, is what lets /traffic count this view as a sent
+    // form (assets/js/traffic-beacons.js); a reload or a typed address has none.
+    window.leadArrived = false;
+    try {
+      window.leadArrived = sessionStorage.getItem('quote_sent') !== null;
+      sessionStorage.removeItem('quote_sent');
+    } catch (e) {}
   </script>
 </head>
 <body class="thanks-body">

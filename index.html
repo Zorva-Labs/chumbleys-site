@@ -938,6 +938,7 @@
         });
       });
 
+      var counted = false;
       form.addEventListener("submit", function (e) {
         // Honey-pot — bot filled the hidden field, silently succeed without sending.
         // A value that copies the visitor's own name, email or phone is the
@@ -1000,8 +1001,12 @@
                     + "?subject=" + encodeURIComponent(subject)
                     + "&body="    + encodeURIComponent(body);
 
-        // Fire GA4 events client-side before navigating away
-        if (typeof window.gtag === "function") {
+        // The quote is counted here, once per page view, and /thanks/ counts
+        // nothing in Google Analytics (until 2026-12-29 both did, so each quote
+        // was two leads). The note tells /thanks/ a quote really was sent.
+        try { sessionStorage.setItem("quote_sent", "1"); } catch (err) {}
+        if (!counted && typeof window.gtag === "function") {
+          counted = true;
           window.gtag("event", "generate_lead", {
             currency: "USD",
             value: 1,

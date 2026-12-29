@@ -2,6 +2,13 @@
 
 Newest first. One entry per session that changed this repo: what changed, why, what the client asked for, what is still owed. Infrastructure changes also go in `site.json` and `CLAUDE.md`. Entries dated before 2026-09-17 are reconstructed from git history; the reasoning behind them is in `CLAUDE.md` and in `~/fleet/docs/archive`.
 
+## 2026-12-29 — A quote request counts once
+- **Asked (Michael):** "Fix the over counting on all sites."
+- **Was:** the quote form sent `generate_lead` to Google Analytics, and /thanks/ sent it again on every load, so each quote was at least two leads and a reload another.
+- **Now:** the form counts it, once, and /thanks/ sends nothing. `/traffic` counts the arrival on /thanks/ only when the form left its one-read note, so a reload, a typed address or a trapped bot isn't a sent form.
+- **Expect** leads in Google Analytics to fall by half or more.
+- **Owed:** nothing.
+
 ## 2026-12-28 — phone taps in Google Analytics
 - **Asked (Michael):** "patch the live sites and deploy them", the live half of rulebook 59–60.
 - **The phone tap:** the site now sends Google Analytics `phone_click` (the number and the page) on every tap of a phone link. It is a new event; nothing that was counted before changed.
