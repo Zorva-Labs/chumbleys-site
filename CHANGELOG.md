@@ -2,6 +2,14 @@
 
 Newest first. One entry per session that changed this repo: what changed, why, what the client asked for, what is still owed. Infrastructure changes also go in `site.json` and `CLAUDE.md`. Entries dated before 2026-09-17 are reconstructed from git history; the reasoning behind them is in `CLAUDE.md` and in `~/fleet/docs/archive`.
 
+## 2026-12-30 — Crawlers no longer count as visits on /traffic
+- **Asked (Michael):** "fix all sites traffic pages."
+- **Was:** the site's own log counted crawlers from data-center networks as people. In the last 30 days this site logged 1,609 visits as people; with the new list it would have been 477.
+- **Now:** 84 more networks and 16 proxy sellers are logged as "Hosting network" (`functions/_middleware.js`, from traffic-kit). The label is on the page view only: forms, calls and lead sources are unchanged.
+- The Analytics tab's two notes about Google's tag now say bots are part of the gap.
+- **Expect** visits to step down from today. Earlier days keep their old figures.
+- **Owed:** nothing.
+
 ## 2026-12-29 — No rating in the schema until the Business Profile's is recorded
 - **Asked (Michael):** "Fix all four", one of them the 5-star rating from 3 reviews in the page code. It had been left in place on his earlier word.
 - **Now:** `index.html` carries no `aggregateRating`: its count was the three reviews the page quotes, not the Google Business Profile's (rulebook 10). The three quoted reviews stay on the page and in the schema.
